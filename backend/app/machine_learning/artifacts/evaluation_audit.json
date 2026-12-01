@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-12-01T22:54:13.351401+00:00",
+  "dataset_path": "/home/user/QORVEX/datasets/processed/coding_noncoding_dataset.csv",
+  "records": 120,
+  "feature_schema_version": "1.0.0",
+  "question": "Can the label be recovered from a single definitional statistic, independent of any learned model?",
+  "probe": {
+    "name": "orf_coverage",
+    "definition": "longest_orf_nt / record_length",
+    "coding": {
+      "min": 0.967,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 1.0
+    },
+    "non_coding": {
+      "min": 0.0466,
+      "q1": 0.1659,
+      "median": 0.2701,
+      "q3": 0.4013,
+      "max": 0.7548
+    },
+    "max_non_coding": 0.7548,
+    "min_coding": 0.967,
+    "separation_gap": 0.2122,
+    "perfectly_separable": true
+  },
+  "trivial_baseline": {
+    "rule": "predict coding if orf_coverage >= 0.7548",
+    "accuracy": 1.0,
+    "note": "A single-threshold rule on one derived statistic reproduces the label. Any model reaching comparable accuracy on this dataset has not necessarily learned more than this ratio."
+  },
+  "length_balance": {
+    "coding": {
+      "min": 333.0,
+      "q1": 900.75,
+      "median": 1324.5,
+      "q3": 2527.5,
+      "max": 10257.0
+    },
+    "non_coding": {
+      "min": 398.0,
+      "q1": 979.25,
+      "median": 1531.5,
+      "q3": 2115.0,
+      "max": 7472.0
+    },
+    "relative_median_difference": 0.1563,
+    "note": "Lengths overlap substantially between classes, so length alone is not the driver; ORF coverage is."
+  },
+  "interpretation": {
+    "verdict": "definitional_separation",
+    "explanation": "Ensembl canonical CDS records are constructed as a single uninterrupted open reading frame, so they span essentially the whole record by definition. Annotated lncRNA and processed-pseudogene transcripts lack such a frame. The classification task therefore partly restates how the training data was built rather than estimating biological coding potential de novo.",
+    "consequences": [
+      "Perfect held-out metrics on this dataset must not be read as field performance.",
+      "The model is a reliable ORF-coverage-based discriminator for annotation-grade input.",
+      "Applying it to unannotated, divergent, or fragmented sequence is outside the conditions the benchmark covers, and no accuracy claim transfers there.",
+      "A defensible coding-potential benchmark requires sequences where ORF structure is not definitional, e.g. unannotated genomic windows with independent experimental evidence (Ribo-seq, proteomics, mass spectrometry)."
+    ]
+  },
+  "fragment_stress_test": {
+    "available": true,
+    "n": 720,
+    "positives": 463,
+    "negatives": 257,
+    "accuracy": 0.7777777777777778,
+    "balanced_accuracy": 0.7977830256069787,
+    "precision": 0.9083557951482479,
+    "recall": 0.7278617710583153,
+    "specificity": 0.867704280155642,
+    "f1": 0.8081534772182254,
+    "mcc": 0.5709358616365766,
+    "roc_auc": 0.8900210940323218,
+    "pr_auc": 0.9092991363716884,
+    "brier_score": 0.15267762258965417,
+    "confusion_matrix": {
+      "true_negatives": 223,
+      "false_positives": 34,
+      "false_negatives": 126,
+      "true_positives": 337
+    },
+    "window_nt": 300,
+    "fragments": 720,
+    "records_used": 720,
+    "caveat": "Fixed 300-nt windows destroy the whole-record boundary cue, but CDS windows remain largely in-frame stop-free, so residual definitional signal remains. These numbers are a stress test, not a field-validated performance estimate."
+  }
+}

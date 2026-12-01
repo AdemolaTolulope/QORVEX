@@ -1,0 +1,40 @@
+MIT License
+
+Copyright (c) 2026 QORVEX contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+SCIENTIFIC USE NOTICE
+
+This software is a computational research tool. It is NOT a medical device and
+is NOT intended for clinical diagnosis, treatment decisions, or patient care.
+
+Sequence-derived properties, open reading frames, variant consequence classes,
+three-dimensional structures and machine-learning predictions produced by this
+software are computational descriptions. They do not establish:
+
+  - that a sequence is translated, expressed, or functional;
+  - the pathogenicity or clinical significance of any variant;
+  - the validity of any three-dimensional structure for any purpose.
+
+Users are responsible for independently validating any result before relying on
+it. Third-party data retrieved through this software (Ensembl, RCSB PDB, NCBI)
+remain subject to the terms of those providers.

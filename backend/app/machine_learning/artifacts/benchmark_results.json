@@ -1,0 +1,1115 @@
+{
+  "generated_at": "2026-12-01T22:52:15.890973+00:00",
+  "selected_model": "logistic_regression",
+  "ranking": [
+    "logistic_regression",
+    "random_forest",
+    "extra_trees",
+    "svm_rbf",
+    "lightgbm",
+    "xgboost"
+  ],
+  "selection_criterion": "Highest validation-set PR-AUC (average precision); ties broken by ROC-AUC then F1. The test set is evaluated once for the selected model and all comparison models, and is never used for selection.",
+  "split_summary": {
+    "train": {
+      "records": 82,
+      "positives": 48,
+      "groups": 82
+    },
+    "validation": {
+      "records": 14,
+      "positives": 8,
+      "groups": 14
+    },
+    "test": {
+      "records": 24,
+      "positives": 14,
+      "groups": 24
+    },
+    "strategy": "Stratified group split: groups are homology-aware gene clusters; no group appears in more than one partition.",
+    "seed": 20251201
+  },
+  "environments": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scikit_learn": "1.9.1",
+    "platform": "Linux-6.1.189+-x86_64-with-glibc2.41",
+    "processor": "unknown",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0"
+  },
+  "seeds": {
+    "global": 20251201
+  },
+  "n_features": 131,
+  "feature_schema_version": "1.0.0",
+  "models": {
+    "logistic_regression": {
+      "train": {
+        "n": 82,
+        "positives": 48,
+        "negatives": 34,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "mcc": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.0013895705108602423,
+        "confusion_matrix": {
+          "true_negatives": 34,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "true_positives": 48
+        }
+      },
+      "validation": {
+        "n": 14,
+        "positives": 8,
+        "negatives": 6,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "mcc": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.0011047156286450445,
+        "confusion_matrix": {
+          "true_negatives": 6,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "true_positives": 8
+        }
+      },
+      "test": {
+        "n": 24,
+        "positives": 14,
+        "negatives": 10,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "mcc": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.00967730491278524,
+        "confusion_matrix": {
+          "true_negatives": 10,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "true_positives": 14
+        }
+      },
+      "cross_validation": {
+        "folds": 4,
+        "strategy": "StratifiedGroupKFold on homology-aware groups",
+        "per_fold": [
+          {
+            "n": 21,
+            "positives": 12,
+            "negatives": 9,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.0028892082526503207,
+            "confusion_matrix": {
+              "true_negatives": 9,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          },
+          {
+            "n": 21,
+            "positives": 12,
+            "negatives": 9,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.0024429950006112358,
+            "confusion_matrix": {
+              "true_negatives": 9,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          },
+          {
+            "n": 20,
+            "positives": 12,
+            "negatives": 8,
+            "accuracy": 0.95,
+            "balanced_accuracy": 0.9375,
+            "precision": 0.9230769230769231,
+            "recall": 1.0,
+            "specificity": 0.875,
+            "f1": 0.96,
+            "mcc": 0.898717034272917,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.03790540254077963,
+            "confusion_matrix": {
+              "true_negatives": 7,
+              "false_positives": 1,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          },
+          {
+            "n": 20,
+            "positives": 12,
+            "negatives": 8,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.012585774241454042,
+            "confusion_matrix": {
+              "true_negatives": 8,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          }
+        ],
+        "mean": {
+          "accuracy": 0.9875,
+          "f1": 0.99,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "mcc": 0.9746792585682292
+        },
+        "std": {
+          "accuracy": 0.021650635094610987,
+          "f1": 0.01732050807568879,
+          "roc_auc": 0.0,
+          "pr_auc": 0.0,
+          "mcc": 0.04385681064514124
+        }
+      },
+      "train_seconds": 0.0073,
+      "predict_seconds_per_call": 0.00035,
+      "milliseconds_per_1000_rows": 0.0147,
+      "hyperparameters": {
+        "penalty": "l2",
+        "C": 1.0,
+        "solver": "liblinear",
+        "class_weight": "balanced"
+      }
+    },
+    "random_forest": {
+      "train": {
+        "n": 82,
+        "positives": 48,
+        "negatives": 34,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "mcc": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.010093597571364776,
+        "confusion_matrix": {
+          "true_negatives": 34,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "true_positives": 48
+        }
+      },
+      "validation": {
+        "n": 14,
+        "positives": 8,
+        "negatives": 6,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "mcc": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.012439857031649544,
+        "confusion_matrix": {
+          "true_negatives": 6,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "true_positives": 8
+        }
+      },
+      "test": {
+        "n": 24,
+        "positives": 14,
+        "negatives": 10,
+        "accuracy": 0.9583333333333334,
+        "balanced_accuracy": 0.95,
+        "precision": 0.9333333333333333,
+        "recall": 1.0,
+        "specificity": 0.9,
+        "f1": 0.9655172413793104,
+        "mcc": 0.916515138991168,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.03068939943607125,
+        "confusion_matrix": {
+          "true_negatives": 9,
+          "false_positives": 1,
+          "false_negatives": 0,
+          "true_positives": 14
+        }
+      },
+      "cross_validation": {
+        "folds": 4,
+        "strategy": "StratifiedGroupKFold on homology-aware groups",
+        "per_fold": [
+          {
+            "n": 21,
+            "positives": 12,
+            "negatives": 9,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.021919197812912086,
+            "confusion_matrix": {
+              "true_negatives": 9,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          },
+          {
+            "n": 21,
+            "positives": 12,
+            "negatives": 9,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.019988994193003866,
+            "confusion_matrix": {
+              "true_negatives": 9,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          },
+          {
+            "n": 20,
+            "positives": 12,
+            "negatives": 8,
+            "accuracy": 0.9,
+            "balanced_accuracy": 0.875,
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "specificity": 0.75,
+            "f1": 0.9230769230769231,
+            "mcc": 0.8017837257372732,
+            "roc_auc": 0.9895833333333334,
+            "pr_auc": 0.9935897435897437,
+            "brier_score": 0.0693362447068608,
+            "confusion_matrix": {
+              "true_negatives": 6,
+              "false_positives": 2,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          },
+          {
+            "n": 20,
+            "positives": 12,
+            "negatives": 8,
+            "accuracy": 0.95,
+            "balanced_accuracy": 0.9375,
+            "precision": 0.9230769230769231,
+            "recall": 1.0,
+            "specificity": 0.875,
+            "f1": 0.96,
+            "mcc": 0.898717034272917,
+            "roc_auc": 0.9791666666666666,
+            "pr_auc": 0.9866452991452993,
+            "brier_score": 0.049198201334719735,
+            "confusion_matrix": {
+              "true_negatives": 7,
+              "false_positives": 1,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          }
+        ],
+        "mean": {
+          "accuracy": 0.9624999999999999,
+          "f1": 0.9707692307692308,
+          "roc_auc": 0.9921875,
+          "pr_auc": 0.9950587606837608,
+          "mcc": 0.9251251900025476
+        },
+        "std": {
+          "accuracy": 0.041457809879442496,
+          "f1": 0.03201331084105354,
+          "roc_auc": 0.008637043724883865,
+          "pr_auc": 0.005517609043833691,
+          "mcc": 0.08234528195417692
+        }
+      },
+      "train_seconds": 0.3141,
+      "predict_seconds_per_call": 0.03289,
+      "milliseconds_per_1000_rows": 1.37061,
+      "hyperparameters": {
+        "n_estimators": 200,
+        "min_samples_leaf": 2
+      }
+    },
+    "extra_trees": {
+      "train": {
+        "n": 82,
+        "positives": 48,
+        "negatives": 34,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "mcc": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.008876413833814692,
+        "confusion_matrix": {
+          "true_negatives": 34,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "true_positives": 48
+        }
+      },
+      "validation": {
+        "n": 14,
+        "positives": 8,
+        "negatives": 6,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "mcc": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.015736534746366444,
+        "confusion_matrix": {
+          "true_negatives": 6,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "true_positives": 8
+        }
+      },
+      "test": {
+        "n": 24,
+        "positives": 14,
+        "negatives": 10,
+        "accuracy": 0.9583333333333334,
+        "balanced_accuracy": 0.95,
+        "precision": 0.9333333333333333,
+        "recall": 1.0,
+        "specificity": 0.9,
+        "f1": 0.9655172413793104,
+        "mcc": 0.916515138991168,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.029332377005117354,
+        "confusion_matrix": {
+          "true_negatives": 9,
+          "false_positives": 1,
+          "false_negatives": 0,
+          "true_positives": 14
+        }
+      },
+      "cross_validation": {
+        "folds": 4,
+        "strategy": "StratifiedGroupKFold on homology-aware groups",
+        "per_fold": [
+          {
+            "n": 21,
+            "positives": 12,
+            "negatives": 9,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.026913294343492798,
+            "confusion_matrix": {
+              "true_negatives": 9,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          },
+          {
+            "n": 21,
+            "positives": 12,
+            "negatives": 9,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.02372392866395274,
+            "confusion_matrix": {
+              "true_negatives": 9,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          },
+          {
+            "n": 20,
+            "positives": 12,
+            "negatives": 8,
+            "accuracy": 0.9,
+            "balanced_accuracy": 0.875,
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "specificity": 0.75,
+            "f1": 0.9230769230769231,
+            "mcc": 0.8017837257372732,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.07644599894051868,
+            "confusion_matrix": {
+              "true_negatives": 6,
+              "false_positives": 2,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          },
+          {
+            "n": 20,
+            "positives": 12,
+            "negatives": 8,
+            "accuracy": 0.95,
+            "balanced_accuracy": 0.9375,
+            "precision": 0.9230769230769231,
+            "recall": 1.0,
+            "specificity": 0.875,
+            "f1": 0.96,
+            "mcc": 0.898717034272917,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.03885646395177711,
+            "confusion_matrix": {
+              "true_negatives": 7,
+              "false_positives": 1,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          }
+        ],
+        "mean": {
+          "accuracy": 0.9624999999999999,
+          "f1": 0.9707692307692308,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "mcc": 0.9251251900025476
+        },
+        "std": {
+          "accuracy": 0.041457809879442496,
+          "f1": 0.03201331084105354,
+          "roc_auc": 0.0,
+          "pr_auc": 0.0,
+          "mcc": 0.08234528195417692
+        }
+      },
+      "train_seconds": 0.1693,
+      "predict_seconds_per_call": 0.0337,
+      "milliseconds_per_1000_rows": 1.4041,
+      "hyperparameters": {
+        "n_estimators": 200,
+        "min_samples_leaf": 2
+      }
+    },
+    "svm_rbf": {
+      "train": {
+        "n": 82,
+        "positives": 48,
+        "negatives": 34,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "mcc": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.0009378776149007405,
+        "confusion_matrix": {
+          "true_negatives": 34,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "true_positives": 48
+        }
+      },
+      "validation": {
+        "n": 14,
+        "positives": 8,
+        "negatives": 6,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "mcc": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.0070862365947248675,
+        "confusion_matrix": {
+          "true_negatives": 6,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "true_positives": 8
+        }
+      },
+      "test": {
+        "n": 24,
+        "positives": 14,
+        "negatives": 10,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "mcc": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.013096858878338247,
+        "confusion_matrix": {
+          "true_negatives": 10,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "true_positives": 14
+        }
+      },
+      "cross_validation": {
+        "folds": 4,
+        "strategy": "StratifiedGroupKFold on homology-aware groups",
+        "per_fold": [
+          {
+            "n": 21,
+            "positives": 12,
+            "negatives": 9,
+            "accuracy": 0.9523809523809523,
+            "balanced_accuracy": 0.9583333333333333,
+            "precision": 1.0,
+            "recall": 0.9166666666666666,
+            "specificity": 1.0,
+            "f1": 0.9565217391304348,
+            "mcc": 0.9082951062292475,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.03355145404857612,
+            "confusion_matrix": {
+              "true_negatives": 9,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "true_positives": 11
+            }
+          },
+          {
+            "n": 21,
+            "positives": 12,
+            "negatives": 9,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.012926932934847393,
+            "confusion_matrix": {
+              "true_negatives": 9,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          },
+          {
+            "n": 20,
+            "positives": 12,
+            "negatives": 8,
+            "accuracy": 0.9,
+            "balanced_accuracy": 0.875,
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "specificity": 0.75,
+            "f1": 0.9230769230769231,
+            "mcc": 0.8017837257372732,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.06577488445152732,
+            "confusion_matrix": {
+              "true_negatives": 6,
+              "false_positives": 2,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          },
+          {
+            "n": 20,
+            "positives": 12,
+            "negatives": 8,
+            "accuracy": 0.85,
+            "balanced_accuracy": 0.8541666666666667,
+            "precision": 0.9090909090909091,
+            "recall": 0.8333333333333334,
+            "specificity": 0.875,
+            "f1": 0.8695652173913043,
+            "mcc": 0.6975184488828855,
+            "roc_auc": 0.96875,
+            "pr_auc": 0.9790695415695415,
+            "brier_score": 0.08113893133713365,
+            "confusion_matrix": {
+              "true_negatives": 7,
+              "false_positives": 1,
+              "false_negatives": 2,
+              "true_positives": 10
+            }
+          }
+        ],
+        "mean": {
+          "accuracy": 0.9255952380952381,
+          "f1": 0.9372909698996655,
+          "roc_auc": 0.9921875,
+          "pr_auc": 0.9947673853923854,
+          "mcc": 0.8518993202123516
+        },
+        "std": {
+          "accuracy": 0.05617672854422882,
+          "f1": 0.04767352939848975,
+          "roc_auc": 0.013531646934131853,
+          "pr_auc": 0.00906315435681561,
+          "mcc": 0.11342323645979993
+        }
+      },
+      "train_seconds": 0.0043,
+      "predict_seconds_per_call": 0.00045,
+      "milliseconds_per_1000_rows": 0.0186,
+      "hyperparameters": {
+        "kernel": "rbf",
+        "C": 2.0,
+        "gamma": "scale",
+        "probability": true
+      }
+    },
+    "xgboost": {
+      "train": {
+        "n": 82,
+        "positives": 48,
+        "negatives": 34,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "mcc": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.000747061101719737,
+        "confusion_matrix": {
+          "true_negatives": 34,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "true_positives": 48
+        }
+      },
+      "validation": {
+        "n": 14,
+        "positives": 8,
+        "negatives": 6,
+        "accuracy": 0.9285714285714286,
+        "balanced_accuracy": 0.9375,
+        "precision": 1.0,
+        "recall": 0.875,
+        "specificity": 1.0,
+        "f1": 0.9333333333333333,
+        "mcc": 0.8660254037844387,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.04239929839968681,
+        "confusion_matrix": {
+          "true_negatives": 6,
+          "false_positives": 0,
+          "false_negatives": 1,
+          "true_positives": 7
+        }
+      },
+      "test": {
+        "n": 24,
+        "positives": 14,
+        "negatives": 10,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "mcc": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.0007691298960708082,
+        "confusion_matrix": {
+          "true_negatives": 10,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "true_positives": 14
+        }
+      },
+      "cross_validation": {
+        "folds": 4,
+        "strategy": "StratifiedGroupKFold on homology-aware groups",
+        "per_fold": [
+          {
+            "n": 21,
+            "positives": 12,
+            "negatives": 9,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.001108476659283042,
+            "confusion_matrix": {
+              "true_negatives": 9,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          },
+          {
+            "n": 21,
+            "positives": 12,
+            "negatives": 9,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.0009505582856945693,
+            "confusion_matrix": {
+              "true_negatives": 9,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          },
+          {
+            "n": 20,
+            "positives": 12,
+            "negatives": 8,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.0057622166350483894,
+            "confusion_matrix": {
+              "true_negatives": 8,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          },
+          {
+            "n": 20,
+            "positives": 12,
+            "negatives": 8,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.0023280149325728416,
+            "confusion_matrix": {
+              "true_negatives": 8,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          }
+        ],
+        "mean": {
+          "accuracy": 1.0,
+          "f1": 1.0,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "mcc": 1.0
+        },
+        "std": {
+          "accuracy": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.0,
+          "pr_auc": 0.0,
+          "mcc": 0.0
+        }
+      },
+      "train_seconds": 0.0275,
+      "predict_seconds_per_call": 0.00049,
+      "milliseconds_per_1000_rows": 0.02026,
+      "hyperparameters": {
+        "n_estimators": 250,
+        "max_depth": 4,
+        "learning_rate": 0.08,
+        "subsample": 0.9,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0
+      }
+    },
+    "lightgbm": {
+      "train": {
+        "n": 82,
+        "positives": 48,
+        "negatives": 34,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "mcc": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 3.3657169340471404e-09,
+        "confusion_matrix": {
+          "true_negatives": 34,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "true_positives": 48
+        }
+      },
+      "validation": {
+        "n": 14,
+        "positives": 8,
+        "negatives": 6,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "mcc": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 4.3625571705300825e-08,
+        "confusion_matrix": {
+          "true_negatives": 6,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "true_positives": 8
+        }
+      },
+      "test": {
+        "n": 24,
+        "positives": 14,
+        "negatives": 10,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "mcc": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 6.109104921838712e-07,
+        "confusion_matrix": {
+          "true_negatives": 10,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "true_positives": 14
+        }
+      },
+      "cross_validation": {
+        "folds": 4,
+        "strategy": "StratifiedGroupKFold on homology-aware groups",
+        "per_fold": [
+          {
+            "n": 21,
+            "positives": 12,
+            "negatives": 9,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 2.89403726768499e-05,
+            "confusion_matrix": {
+              "true_negatives": 9,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          },
+          {
+            "n": 21,
+            "positives": 12,
+            "negatives": 9,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.010556074895512392,
+            "confusion_matrix": {
+              "true_negatives": 9,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          },
+          {
+            "n": 20,
+            "positives": 12,
+            "negatives": 8,
+            "accuracy": 0.9,
+            "balanced_accuracy": 0.8958333333333333,
+            "precision": 0.9166666666666666,
+            "recall": 0.9166666666666666,
+            "specificity": 0.875,
+            "f1": 0.9166666666666666,
+            "mcc": 0.7916666666666666,
+            "roc_auc": 0.90625,
+            "pr_auc": 0.8944444444444445,
+            "brier_score": 0.09998734659166099,
+            "confusion_matrix": {
+              "true_negatives": 7,
+              "false_positives": 1,
+              "false_negatives": 1,
+              "true_positives": 11
+            }
+          },
+          {
+            "n": 20,
+            "positives": 12,
+            "negatives": 8,
+            "accuracy": 0.95,
+            "balanced_accuracy": 0.9375,
+            "precision": 0.9230769230769231,
+            "recall": 1.0,
+            "specificity": 0.875,
+            "f1": 0.96,
+            "mcc": 0.898717034272917,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier_score": 0.012875041719354555,
+            "confusion_matrix": {
+              "true_negatives": 7,
+              "false_positives": 1,
+              "false_negatives": 0,
+              "true_positives": 12
+            }
+          }
+        ],
+        "mean": {
+          "accuracy": 0.9624999999999999,
+          "f1": 0.9691666666666666,
+          "roc_auc": 0.9765625,
+          "pr_auc": 0.9736111111111111,
+          "mcc": 0.9225959252348959
+        },
+        "std": {
+          "accuracy": 0.041457809879442496,
+          "f1": 0.03442988043352268,
+          "roc_auc": 0.04059494080239556,
+          "pr_auc": 0.04570689631084535,
+          "mcc": 0.08616184446041641
+        }
+      },
+      "train_seconds": 0.0147,
+      "predict_seconds_per_call": 0.00064,
+      "milliseconds_per_1000_rows": 0.02669,
+      "hyperparameters": {
+        "n_estimators": 250,
+        "num_leaves": 15,
+        "learning_rate": 0.08,
+        "subsample": 0.9,
+        "colsample_bytree": 0.8
+      }
+    }
+  }
+}

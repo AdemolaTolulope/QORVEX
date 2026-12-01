@@ -1,0 +1,25 @@
+services:
+  qorvex:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: qorvex:1.0.0
+    container_name: qorvex
+    ports:
+      - "8000:8000"
+    environment:
+      QORVEX_STORAGE_DIR: /data
+      QORVEX_ARTIFACTS_DIR: /app/backend/app/machine_learning/artifacts
+    volumes:
+      # Persist the database, uploaded structures, reports and export bundles.
+      - qorvex-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/system/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+
+volumes:
+  qorvex-data:

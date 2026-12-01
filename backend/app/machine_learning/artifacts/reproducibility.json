@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-12-01T23:29:21.243397+00:00",
+  "software": {
+    "name": "QORVEX",
+    "version": "1.0.0",
+    "modules": [
+      "sequence intelligence",
+      "transcription/translation",
+      "ORF discovery",
+      "protein characterisation",
+      "variant analysis",
+      "machine learning"
+    ]
+  },
+  "versions": {
+    "python": "3.13.18",
+    "platform": "Linux-6.1.189+-x86_64-with-glibc2.41",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "shap": "0.54.1",
+    "joblib": "1.6.0"
+  },
+  "recorded_by_trainer": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scikit_learn": "1.9.1",
+    "platform": "Linux-6.1.189+-x86_64-with-glibc2.41",
+    "processor": "unknown",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0"
+  },
+  "seeds": {
+    "global": 20251201
+  },
+  "selection": {
+    "criterion": "Highest validation-set PR-AUC (average precision); ties broken by ROC-AUC then F1. The test set is evaluated once for the selected model and all comparison models, and is never used for selection.",
+    "selected_model": "logistic_regression",
+    "ranking": [
+      "logistic_regression",
+      "random_forest",
+      "extra_trees",
+      "svm_rbf",
+      "lightgbm",
+      "xgboost"
+    ]
+  },
+  "balancing": {
+    "used": false,
+    "method": "random under-sampling of the majority class inside each training fold"
+  },
+  "split": {
+    "train": {
+      "records": 82,
+      "positives": 48,
+      "groups": 82
+    },
+    "validation": {
+      "records": 14,
+      "positives": 8,
+      "groups": 14
+    },
+    "test": {
+      "records": 24,
+      "positives": 14,
+      "groups": 24
+    },
+    "strategy": "Stratified group split: groups are homology-aware gene clusters; no group appears in more than one partition.",
+    "seed": 20251201
+  },
+  "training_domain": {
+    "length_min": 333,
+    "length_max": 10257,
+    "length_median": 1350.0,
+    "length_p05": 443.5,
+    "length_p95": 5685.9999999999945,
+    "note": "Sequences outside [length_min, length_max] were never represented in training. Probability estimates there are extrapolations and are reported with an out_of_domain flag."
+  },
+  "dataset": {
+    "path": "/home/user/QORVEX/datasets/processed/coding_noncoding_dataset.csv",
+    "rows": 120,
+    "sha256": "369a70c254a9b44315e71da48e6b5d3c4b455f8a35244dc1670a6d96089703d6",
+    "class_counts": {
+      "processed_pseudogene": 15,
+      "coding": 70,
+      "lincrna": 35
+    },
+    "provenance": "Ensembl REST API, Homo sapiens GRCh38. Positives are canonical protein-coding CDS; negatives are annotated lncRNA and processed-pseudogene transcripts. Biotype verified per record through the API."
+  },
+  "artifacts": {
+    "benchmark_results.json": {
+      "sha256": "ce7cdb6796279489ffa647b5b7878fa9fe89a62e2ee13ea7ed071cd240be0e0f",
+      "bytes": 30965
+    },
+    "evaluation_audit.json": {
+      "sha256": "39d9430cd73b5c0c4828fd67d73d0325857202a4cf12d02a75b69bb8f4148994",
+      "bytes": 3497
+    },
+    "feature_schema.json": {
+      "sha256": "521c9086d00a786b1425f47a88b2d251b5138546897b4aca60a09773ba91f449",
+      "bytes": 2824
+    },
+    "model_selected.joblib": {
+      "sha256": "851294ced4de8a5d83ff5f2c39784e4a897a046c420d4a8a25391a6113b66b9e",
+      "bytes": 6893
+    },
+    "shap_background.npy": {
+      "sha256": "a795ca44be39e5a4652ce070aeea144b5f6faac57deb340bfe0a0d20ed5e03d7",
+      "bytes": 83968
+    },
+    "shap_global.json": {
+      "sha256": "bf8e15d1a2dd0aff5adbb46a2644f44520d1073e118d33764b5f4b69d0bde606",
+      "bytes": 135325
+    },
+    "training_metrics.json": {
+      "sha256": "a06fba22314b564ad0bc9ac55e7f0059563be6ffce9fd6c8b9ef88d05d797f30",
+      "bytes": 31943
+    }
+  },
+  "feature_schema": {
+    "path": "/home/user/QORVEX/backend/app/machine_learning/artifacts/feature_schema.json",
+    "n_features": 131,
+    "version": "1.0.0"
+  },
+  "known_limitations": [
+    "The benchmark shows definitional class separation; see evaluation_audit.json.",
+    "Trained on human sequence only; cross-species transfer is unvalidated.",
+    "Training data contains no sequence shorter than the recorded training_domain."
+  ],
+  "note": "Values are read from disk or imported at runtime. Missing entries are reported as null rather than estimated."
+}

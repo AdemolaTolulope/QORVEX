@@ -1,0 +1,40 @@
+{
+  "started_at": "2026-12-01T22:38:22.344931+00:00",
+  "finished_at": "2026-12-01T22:44:32.533999+00:00",
+  "organism": "Homo sapiens",
+  "assembly": "GRCh38",
+  "ensembl_rest": "https://rest.ensembl.org",
+  "requested_per_class": 70,
+  "coding_records": 70,
+  "non_coding_records": 50,
+  "per_class_counts": {
+    "coding": 70,
+    "lincrna": 35,
+    "processed_pseudogene": 15
+  },
+  "rejected": {
+    "duplicate_sequence": 1,
+    "quota_reached": 111,
+    "too_long": 4,
+    "symbol_not_found": 80,
+    "biotype_mismatch": 10
+  },
+  "rejection_reasons": {
+    "duplicate_sequence": 1,
+    "quota_reached": 111,
+    "too_long": 4,
+    "symbol_not_found": 80,
+    "biotype_mismatch": 10
+  },
+  "requests_made": 657,
+  "http_errors": 5,
+  "duration_seconds": 370.189068,
+  "label_definition": "label=1: Ensembl canonical protein-coding gene, CDS sequence. label=0: Ensembl-annotated lncRNA (lincRNA) exonic sequence or processed_pseudogene exonic sequence. Biotype is verified through the API for every accepted record.",
+  "limitations": [
+    "Negatives are annotated lncRNAs and processed pseudogenes, not intergenic sequence; unannotated intergenic regions cannot be assumed non-coding.",
+    "Processed pseudogenes derive from coding transcripts, so they are a deliberately hard negative class and may share sequence with their coding paralogues.",
+    "Sequences are capped at 15,000 nt per record; very long genes are represented by their first 15,000 nt only.",
+    "The coding class is CDS-only (no UTRs); the non-coding class is spliced transcript sequence. The model therefore learns CDS-versus-annotated-non-coding properties."
+  ],
+  "errors": []
+}

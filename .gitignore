@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+frontend/dist/
+.vite/
+
+# Environment and secrets — never commit credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Local state: databases, uploads, generated reports and exports
+storage/
+*.db
+*.sqlite
+*.sqlite3
+
+# Dataset caches are large and reproducible from Ensembl; the processed
+# CSV is retained because the trained model depends on it.
+datasets/processed/_cache/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -1,0 +1,12 @@
+.git
+.venv
+node_modules
+frontend/node_modules
+datasets/processed/_cache
+storage/reports
+storage/exports
+__pycache__
+*.pyc
+.pytest_cache
+.env
+*.db

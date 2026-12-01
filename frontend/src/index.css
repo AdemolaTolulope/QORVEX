@@ -1,0 +1,268 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-line;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-bg-primary text-ink-primary font-sans antialiased;
+    margin: 0;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 90% 60% at 50% -20%, rgba(56, 189, 248, 0.07), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 100% 0%, rgba(167, 139, 250, 0.05), transparent 55%);
+  }
+
+  ::selection {
+    background: rgba(56, 189, 248, 0.28);
+    color: #f1f5f9;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #07111f;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1e3350;
+    border-radius: 5px;
+    border: 2px solid #07111f;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2a4668;
+  }
+
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  textarea {
+    tab-size: 4;
+  }
+}
+
+@layer components {
+  /* ---------------------------------------------------------------- panels */
+  .qorvex-panel {
+    @apply relative rounded-xl border border-line bg-surface/70 shadow-panel backdrop-blur-sm;
+  }
+
+  .qorvex-panel-elevated {
+    @apply relative rounded-xl border border-line-strong bg-surface-elevated/80 shadow-panel;
+  }
+
+  .qorvex-panel-header {
+    @apply flex items-center justify-between gap-3 border-b border-line px-5 py-3.5;
+  }
+
+  .qorvex-panel-title {
+    @apply text-[0.8125rem] font-semibold uppercase tracking-[0.13em] text-ink-secondary;
+  }
+
+  .qorvex-panel-body {
+    @apply p-5;
+  }
+
+  /* ---------------------------------------------------------------- buttons */
+  .qorvex-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium
+           transition-all duration-150 focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-cyan/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary
+           disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .qorvex-btn-primary {
+    @apply qorvex-btn bg-gradient-to-b from-cyan to-cyan-dim text-[#04121F] font-semibold
+           shadow-[0_0_0_1px_rgba(56,189,248,0.4),0_4px_16px_-4px_rgba(56,189,248,0.5)]
+           hover:from-[#5ACBF9] hover:to-cyan hover:shadow-[0_0_0_1px_rgba(56,189,248,0.6),0_6px_24px_-4px_rgba(56,189,248,0.7)]
+           active:translate-y-px;
+  }
+
+  .qorvex-btn-secondary {
+    @apply qorvex-btn border border-line-strong bg-surface-elevated/60 text-ink-primary
+           hover:border-cyan/40 hover:bg-surface-elevated hover:text-white;
+  }
+
+  .qorvex-btn-ghost {
+    @apply qorvex-btn text-ink-secondary hover:bg-white/[0.04] hover:text-ink-primary;
+  }
+
+  .qorvex-btn-danger {
+    @apply qorvex-btn border border-amber/30 bg-amber/[0.06] text-amber
+           hover:border-amber/50 hover:bg-amber/[0.12];
+  }
+
+  /* ---------------------------------------------------------------- inputs */
+  .qorvex-input {
+    @apply w-full rounded-lg border border-line-strong bg-[#0A1524] px-3.5 py-2.5 text-sm
+           text-ink-primary placeholder:text-ink-muted transition-colors
+           focus:border-cyan/50 focus:outline-none focus:ring-1 focus:ring-cyan/30;
+  }
+
+  .qorvex-textarea {
+    @apply qorvex-input resize-none font-mono text-[0.8125rem] leading-relaxed;
+  }
+
+  .qorvex-select {
+    @apply qorvex-input cursor-pointer appearance-none bg-[#0A1524] pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+  }
+
+  .qorvex-label {
+    @apply mb-1.5 block text-2xs font-semibold uppercase tracking-[0.11em] text-ink-secondary;
+  }
+
+  /* ----------------------------------------------------------------- badges */
+  .qorvex-badge {
+    @apply inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5
+           font-mono text-2xs font-medium uppercase tracking-wider;
+  }
+
+  .qorvex-badge-cyan {
+    @apply qorvex-badge border-cyan/30 bg-cyan/10 text-cyan;
+  }
+
+  .qorvex-badge-teal {
+    @apply qorvex-badge border-teal/30 bg-teal/10 text-teal;
+  }
+
+  .qorvex-badge-violet {
+    @apply qorvex-badge border-violet/30 bg-violet/10 text-violet;
+  }
+
+  .qorvex-badge-amber {
+    @apply qorvex-badge border-amber/30 bg-amber/10 text-amber;
+  }
+
+  .qorvex-badge-slate {
+    @apply qorvex-badge border-line-strong bg-white/[0.03] text-ink-secondary;
+  }
+
+  /* ------------------------------------------------------------------ stats */
+  .qorvex-stat {
+    @apply rounded-lg border border-line bg-[#0A1524]/60 px-3.5 py-3;
+  }
+
+  .qorvex-stat-label {
+    @apply text-2xs font-medium uppercase tracking-[0.1em] text-ink-muted;
+  }
+
+  .qorvex-stat-value {
+    @apply mt-1 font-mono text-lg font-medium tabular-nums text-ink-primary;
+  }
+
+  /* ----------------------------------------------------------------- tables */
+  .qorvex-table {
+    @apply w-full border-collapse text-left text-[0.8125rem];
+  }
+
+  .qorvex-table thead th {
+    @apply sticky top-0 z-10 whitespace-nowrap border-b border-line-strong bg-[#0B1728]
+           px-3 py-2.5 text-2xs font-semibold uppercase tracking-[0.09em] text-ink-secondary;
+  }
+
+  .qorvex-table tbody td {
+    @apply border-b border-line/60 px-3 py-2.5 align-top text-ink-primary;
+  }
+
+  .qorvex-table tbody tr {
+    @apply transition-colors hover:bg-cyan/[0.04];
+  }
+
+  /* --------------------------------------------------------------- sequence */
+  .qorvex-sequence {
+    @apply break-all font-mono text-[0.8125rem] leading-[1.75] tracking-[0.04em];
+  }
+
+  .qorvex-scroll {
+    @apply overflow-auto;
+    scrollbar-width: thin;
+  }
+
+  /* ------------------------------------------------------------------ misc */
+  .qorvex-divider {
+    @apply h-px w-full bg-line;
+  }
+
+  .qorvex-kbd {
+    @apply rounded border border-line-strong bg-[#0A1524] px-1.5 py-0.5 font-mono text-[0.625rem] text-ink-secondary;
+  }
+
+  .qorvex-link {
+    @apply text-cyan underline decoration-cyan/30 underline-offset-2 transition-colors hover:decoration-cyan;
+  }
+
+  .qorvex-disclaimer {
+    @apply rounded-lg border border-amber/20 bg-amber/[0.045] px-3.5 py-2.5 text-xs leading-relaxed text-amber/90;
+  }
+
+  .qorvex-skeleton {
+    @apply animate-pulse rounded bg-white/[0.055];
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+}
+
+/* Plotly overrides for the dark scientific theme */
+.js-plotly-plot .plotly .modebar {
+  background: transparent !important;
+}
+
+.js-plotly-plot .plotly .modebar-btn path {
+  fill: #64748b !important;
+}
+
+.js-plotly-plot .plotly .modebar-btn:hover path {
+  fill: #38bdf8 !important;
+}
+
+/* 3Dmol canvas container */
+.mol-container canvas {
+  outline: none;
+}
