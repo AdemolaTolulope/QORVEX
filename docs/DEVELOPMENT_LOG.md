@@ -286,3 +286,72 @@ entirely unstyled rather than merely light-themed.
 
 The guard was validated by deleting the config, rebuilding, and confirming **5 tests fail**
 with the white-background signature, then restoring it. Full suite: **182 → 192 passed**.
+
+---
+
+## Defect: spurious 422 on "Load example" (found via screenshot automation)
+
+**Symptom.** Driven by Playwright, loading the example sequence on the Overview page
+produced `POST /api/analysis/sequence -> 422` with
+`"FASTA record 'seq_1' does not contain any sequence characters."` The UI then
+rendered correctly, so nothing was visibly wrong.
+
+**Capture.** Wrapping `window.fetch` recorded two requests in sequence — one with
+`len=0`, then one with `len=508`. Both originated from the same `queryFn` in
+`Overview.tsx`, confirmed from the JavaScript stack captured at call time.
+
+**Cause.** The Overview page observes a React Query keyed on the shared sequence:
+
+```tsx
+queryKey: ['overview-composition', sequence, molecule],
+queryFn: () => api.analysis.sequence(sequence, 100, undefined, molecule),
+enabled: hasSequence && molecule !== 'protein',
+```
+
+When the workspace sequence changes, React Query can observe the query in the
+intermediate state where `enabled` has been re-evaluated on a stale render while the
+fetcher closes over the new value, or vice versa. The result is a single request with
+an empty payload. `enabled` alone is not a sufficient guard for a fetcher that closes
+over reactive state.
+
+**Fix.** Re-check inside the fetcher as well, and disable retry so a genuinely invalid
+request is not repeated:
+
+```tsx
+queryFn: () => {
+  if (!hasSequence) throw new Error('no sequence loaded')
+  return api.analysis.sequence(sequence, 100, undefined, molecule)
+},
+enabled: hasSequence && molecule !== 'protein',
+retry: false,
+```
+
+**Verification.** All eleven workspace routes plus the example load: **0 failed
+requests, 0 console errors**. Before the fix: 1 request failing with 422.
+
+**Regression guard.** Three tests added to
+`backend/tests/unit/test_frontend_build.py::TestQueryGuards`:
+
+- the Overview fetcher must contain the empty-sequence guard;
+- the guarded query must set `retry: false`;
+- every `useQuery` in `frontend/src/pages/` that calls a workspace-dependent
+  endpoint must carry an `enabled` guard (parameterless catalog/status endpoints are
+  allow-listed).
+
+The first two were validated by a negative control: removing the guard makes the test
+fail; restoring it makes it pass.
+
+**Note on the third test.** The first draft of the static check flagged
+`TranscriptionPage.tsx` and `ReportsPage.tsx`. Both were false positives — they fetch
+`api.analysis.geneticCodes`, `api.reports.references` and `api.ml.status`, which take
+no sequence input. The check was narrowed to allow-list parameterless endpoints rather
+than relaxing the assertion.
+
+## Screenshots
+
+`scripts/capture_screenshots.py` drives the live server with Playwright and captures
+seventeen images into `docs/screenshots/`. The script performs real interactions
+(load example, run each analysis, generate a PDF) so the captures show computed
+results rather than empty call-to-action panels. Images are quantised to a 256-colour
+palette, which cut the set from 3.81 MB to 1.47 MB (−61%) with no visible loss on the
+dark UI, and kept as PNG so text stays sharp in GitHub's renderer.

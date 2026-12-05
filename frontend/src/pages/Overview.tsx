@@ -42,8 +42,16 @@ export default function Overview() {
 
   const composition = useQuery({
     queryKey: ['overview-composition', sequence, molecule],
-    queryFn: () => api.analysis.sequence(sequence, 100, undefined, molecule),
+    // Guard inside the fetcher as well as via `enabled`: React Query can observe
+    // this query during the transition between clearing and setting the shared
+    // sequence, which would otherwise fire a request with an empty payload and
+    // surface a 422 in the console.
+    queryFn: () => {
+      if (!hasSequence) throw new Error('no sequence loaded')
+      return api.analysis.sequence(sequence, 100, undefined, molecule)
+    },
     enabled: hasSequence && molecule !== 'protein',
+    retry: false,
   })
 
   const analysis = composition.data?.analysis

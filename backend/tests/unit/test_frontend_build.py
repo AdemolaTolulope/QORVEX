@@ -116,3 +116,69 @@ class TestBuiltHtml:
         assert (DIST / "assets" / match.group(1)).exists(), (
             f"index.html references {match.group(1)}, but that file was not emitted."
         )
+
+
+class TestQueryGuards:
+    """Sources that fetch on render must not fire on an empty workspace.
+
+    The Overview page observes a React Query keyed on the active sequence. During
+    the transition from "no sequence" to "sequence loaded" the query can be
+    observed with an empty payload, producing a 422 in the network log even
+    though the final UI is correct. The fetcher therefore re-checks for a
+    sequence rather than trusting the ``enabled`` flag alone.
+    """
+
+    def test_overview_guards_empty_sequence(self):
+        source = (PROJECT_ROOT / "frontend" / "src" / "pages" / "Overview.tsx").read_text()
+        assert "if (!hasSequence) throw" in source, (
+            "Overview.tsx must guard its composition fetcher against an empty "
+            "sequence; otherwise load-example emits a spurious 422."
+        )
+
+    def test_overview_disables_retry_on_guarded_query(self):
+        source = (PROJECT_ROOT / "frontend" / "src" / "pages" / "Overview.tsx").read_text()
+        assert "retry: false" in source, (
+            "The guarded composition query must not retry; a retry would repeat "
+            "the same invalid request."
+        )
+
+    def test_no_page_fetches_with_bare_sequence(self):
+        """Render-time fetches that depend on the active sequence need a guard.
+
+        Parameterless catalog and status endpoints (genetic codes, reference
+        library, model status) are safe to fetch immediately; only queries whose
+        payload is derived from the workspace sequence can be observed empty
+        during a transition.
+        """
+        import re as _re
+
+        # Parameterless endpoints: no workspace state in the request payload.
+        stateless = (
+            "api.analysis.geneticCodes",
+            "api.reports.references",
+            "api.ml.status",
+            "api.ml.benchmark",
+            "api.ml.shap",
+            "api.system.",
+            "api.database.",
+            "api.projects.list",
+        )
+
+        offenders = []
+        for page in sorted((PROJECT_ROOT / "frontend" / "src" / "pages").glob("*.tsx")):
+            text = page.read_text()
+            if "useQuery" not in text:
+                continue
+            for block in _re.finditer(r"useQuery\(\{(.*?)\n  \}\)", text, _re.S):
+                body = block.group(1)
+                calls = _re.findall(r"api\.[\w.]+", body)
+                if not calls:
+                    continue
+                if any(call.startswith(stateless) for call in calls):
+                    continue
+                if "enabled:" not in body:
+                    offenders.append(f"{page.name}: {calls}")
+        assert not offenders, (
+            "useQuery fetch depending on workspace state without an `enabled` "
+            f"guard: {offenders}"
+        )

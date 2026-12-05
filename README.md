@@ -9,6 +9,31 @@ that every result states precisely what it does and does not establish.
 
 ---
 
+---
+
+## Screenshots
+
+Every image below is a real capture of the running application, taken by
+`scripts/capture_screenshots.py` with Playwright against a live server. The script
+loads the built-in example sequence, clicks the actual analysis buttons, and waits
+for results to render — no mockups or edited compositions.
+
+| | |
+| --- | --- |
+| ![Landing page](docs/screenshots/01-landing.png) | ![Workspace overview](docs/screenshots/02-overview.png) |
+| **Landing page** | **Overview** — live composition statistics for the loaded sequence |
+| ![ORF Explorer](docs/screenshots/05-orf-explorer.png) | ![Protein Intelligence](docs/screenshots/06-protein-intelligence.png) |
+| **ORF Explorer** — 17 ORFs across six frames with completeness classes | **Protein Intelligence** — physicochemical panel, cross-checked against Biopython |
+| ![Machine Learning](docs/screenshots/07-machine-learning.png) | ![Research Reporting](docs/screenshots/09-research-reporting.png) |
+| **Machine Learning** — prediction, attribution and the evaluation audit | **Research Reporting** — generated PDF, 10 sections, 6 figures, 26 references |
+
+Full-resolution captures, including full-page views of the longer panels, are in
+[`docs/screenshots/`](docs/screenshots).
+
+The **Machine Learning** panel is the one worth opening first. It carries the
+evaluation audit inline, so the perfect scores are shown next to the reason they
+should not be taken at face value.
+
 ## What it does
 
 | Module | Capability |
