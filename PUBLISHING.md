@@ -3,53 +3,55 @@
 The repository is fully prepared and committed locally. Publishing is blocked by a
 **token permission**, not by the code, the network, or the remote.
 
-## Current state
+## Current state — PUBLISHED
 
 | Item | Status |
 | --- | --- |
-| Local git repository | Initialised on branch `main` |
-| Commit | `067bd91` — 132 files, 36 606 insertions |
-| Remote | `https://github.com/AdemolaTolulope/QORVEX.git` (configured) |
-| GitHub repository | **Created** — https://github.com/AdemolaTolulope/QORVEX (empty) |
-| Secrets in history or working tree | 0 occurrences |
-| Push | **Blocked — HTTP 403** |
+| GitHub repository | **Live** — https://github.com/AdemolaTolulope/QORVEX |
+| Default branch | `main` at commit `11b8fca` |
+| Files | 133 |
+| Visibility | Public |
+| Clean clone verified | Yes — 133 files, model loads, inference runs, audit intact |
+| Secrets in history or tree | 0 occurrences |
 
-## The exact blocker
-
-The supplied fine-grained token authenticates correctly and can create a repository,
-but it holds **Contents: Read** without **Contents: Read and write**. Evidence:
+Verified by cloning into a fresh directory and loading the published artifacts:
 
 ```
-GET  /repos/AdemolaTolulope/VERITAS-Bio/contents/      -> 200   (read works)
-git clone https://x-access-token:***@github.com/...     -> OK   (read works)
-PUT  /repos/.../contents/<file>                        -> 403   "Resource not accessible by personal access token"
-git push                                               -> 403   "Permission to AdemolaTolulope/VERITAS-Bio.git denied"
-POST /user/repos                                       -> 201   (creation works)
+model available : True
+selected        : logistic_regression
+features        : 131
+records         : 120
+audit verdict   : definitional_separation
+training domain : 333 - 10257 nt
 ```
 
-`Resource not accessible by personal access token` is GitHub's message for a missing
-fine-grained scope. Repository creation succeeded because that is governed by a
-different permission than writing files.
+## The blocker that was resolved
 
-## Fix (required before publishing)
+The first push failed with **HTTP 403**. The token could authenticate, create a
+repository and read contents, but lacked **Contents: Read and write** — a fine-grained
+scope distinct from the permission that governs repository creation. Evidence collected:
 
-Update the token's permissions at
-<https://github.com/settings/personal-access-tokens>:
-
-1. Open the token used for this attempt.
-2. Under **Repository permissions**, set **Contents → Read and write**
-   (this is the one that matters).
-3. Under **Repository access**, ensure the newly created `AdemolaTolulope/QORVEX`
-   repository is included. Selecting *All repositories* also covers it.
-4. Save, then either supply the new token or push manually:
-
-```bash
-cd QORVEX
-git push -u origin main
+```
+GET  /repos/.../VERITAS-Bio/contents/   -> 200   read works
+git clone (token as password)           -> OK    read works
+PUT  /repos/.../contents/<file>         -> 403   "Resource not accessible by personal access token"
+git push                                -> 403   "Permission ... denied"
+POST /user/repos                        -> 201   creation works
 ```
 
-Git will prompt for credentials; use your GitHub username and the token as the
-password (`x-access-token` also works as the username).
+After the permission was granted, the same probe returned `201` and the push succeeded.
+
+> Note: `Resource not accessible by personal access token` is GitHub's message for a
+> missing fine-grained scope. An earlier `404` on `GET /contents` was **not** a
+> permission failure — the body read `"This repository is empty."`, which is correct
+> for a repository with no commits.
+
+## A second, unrelated obstacle
+
+After the rebase, the push was rejected because the remote already contained two
+commits — the leftovers of the write probe (`probe`, `remove probe`). The remote had
+**zero files**, so nothing of value needed preserving; the local branch was rebased
+onto it and pushed cleanly.
 
 ## Verification after pushing
 
@@ -72,18 +74,14 @@ holding it has been shredded.
 **Revoke or rotate it at <https://github.com/settings/tokens> once publishing is
 complete**, regardless of whether the permission is fixed.
 
-## What to expect once the push succeeds
+## What is on the remote
 
-The remote will contain:
-
-- `backend/` — the full FastAPI application and 192-test suite
-- `frontend/` — the React + TypeScript source (build output is gitignored)
+- `backend/` — FastAPI application, 192-test suite, all 14 model artifacts
+- `frontend/` — React + TypeScript source (build output is gitignored)
 - `scripts/` — acquisition, training, SHAP, audit, reproducibility
-- `docs/DEVELOPMENT_LOG.md` — the complete record, including every defect found
-- `backend/app/machine_learning/artifacts/` — the seven trained models, metrics,
-  SHAP background, evaluation audit and reproducibility record
-- `datasets/processed/` — the 120-record annotated dataset and its metadata
+- `docs/DEVELOPMENT_LOG.md` — complete record including every defect found
+- `datasets/processed/` — the 120-record annotated dataset and metadata
 
-The Docker image is defined but untested; there was no Docker daemon in the build
-environment. Do not present it as verified until `docker build -t qorvex .` has been run
-and the container responds on `/api/system/health`.
+The Docker image is defined but **not build-tested** — there was no Docker daemon in the
+build environment. Do not present it as verified until `docker build -t qorvex .` has run
+and the container answers on `/api/system/health`.
