@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-05T10:16:38.961934+00:00",
+  "purpose": "Contamination-free re-evaluation of the fragment stress test. The stress test recorded in evaluation_audit.json scores fragments from ALL 120 records, including the 82+14 the model was trained and selected on. This file restricts fragmentation to the 24 held-out test records.",
+  "split_source": "Reconstructed with build_groups() + split_dataset(seed=20251201) from datasets/processed/coding_noncoding_dataset.csv; reproduced the recorded train/val/test partition exactly (82/14/24, positives 48/8/14).",
+  "window_nt": 300,
+  "min_fragment_nt": 200,
+  "n": 164,
+  "positives": 112,
+  "metrics": {
+    "n": 164.0,
+    "positives": 112.0,
+    "negatives": 52.0,
+    "accuracy": 0.7378048780487805,
+    "balanced_accuracy": 0.7565247252747254,
+    "precision": 0.8876404494382022,
+    "recall": 0.7053571428571429,
+    "specificity": 0.8076923076923077,
+    "f1": 0.7860696517412935,
+    "mcc": 0.47923030645815673,
+    "roc_auc": 0.8452953296703296,
+    "pr_auc": 0.8983913893047812,
+    "brier_score": 0.18543318576743292,
+    "confusion_matrix": {
+      "true_negatives": 42,
+      "false_positives": 10,
+      "false_negatives": 33,
+      "true_positives": 79
+    }
+  },
+  "comparison": {
+    "contaminated_all_120_records": {
+      "n": 720,
+      "roc_auc": 0.8900210940323218,
+      "pr_auc": 0.9092991363716884,
+      "f1": 0.8081534772182254,
+      "mcc": 0.5709358616365766
+    },
+    "heldout_24_records": {
+      "n": 164,
+      "roc_auc": 0.8453,
+      "pr_auc": 0.8984,
+      "f1": 0.7861,
+      "mcc": 0.4792
+    }
+  },
+  "delta_roc_auc": -0.0447,
+  "interpretation": "Restricting to held-out data lowers ROC-AUC from 0.890 to 0.845 and F1 from 0.808 to 0.786. The gap quantifies how much of the stress-test performance came from memorised records. The held-out figures are the defensible ones; the 0.890 value should not be quoted as field performance."
+}

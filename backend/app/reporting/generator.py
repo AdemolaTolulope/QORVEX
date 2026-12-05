@@ -21,6 +21,7 @@ page numbers, running headers and numbered figures/tables.
 from __future__ import annotations
 
 import io
+import json
 import math
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -568,16 +569,45 @@ def _abstract(inputs: ReportInputs) -> str:
                     "benchmark partly restates the annotation pipeline."
                 )
                 if stress.get("available"):
-                    parts.append(
-                        f"When fixed {stress.get('window_nt')}-nt fragments are scored instead, ROC-AUC falls to "
-                        f"{_format(stress.get('roc_auc'), 4)} and F1 to {_format(stress.get('f1'), 4)}; these are "
-                        "the more defensible estimates of transferable performance."
-                    )
+                    # The stress test in evaluation_audit.json scores fragments from all 120
+                    # records, including those used for training. Quote the held-out
+                    # re-evaluation when it is available; fall back to the stress test with
+                    # an explicit note that it is not contamination-free.
+                    holdout = _fragment_holdout()
+                    if holdout:
+                        metrics = holdout.get("metrics") or {}
+                        parts.append(
+                            "Scoring fixed 300-nt fragments taken only from the held-out records "
+                            f"(n={holdout.get('n')}) gives ROC-AUC "
+                            f"{_format(metrics.get('roc_auc'), 4)}, PR-AUC {_format(metrics.get('pr_auc'), 4)} "
+                            f"and F1 {_format(metrics.get('f1'), 4)}. These are the defensible transferable "
+                            "estimates and they are lower than the whole-record benchmark."
+                        )
+                    else:
+                        parts.append(
+                            f"When fixed {stress.get('window_nt')}-nt fragments are scored instead, ROC-AUC "
+                            f"falls to {_format(stress.get('roc_auc'), 4)} and F1 to {_format(stress.get('f1'), 4)}. "
+                            "Note that this stress test fragments every record, including training records, so it "
+                            "is not contamination-free and overstates transferable performance."
+                        )
     parts.append(
         "All reported values are outputs of executed code. Consequence classes and model predictions are "
         "computational descriptions and do not establish pathogenicity, gene expression or biological function."
     )
     return " ".join(parts)
+
+
+def _fragment_holdout() -> dict[str, Any] | None:
+    """Load the contamination-free fragment evaluation, if it has been produced."""
+    try:
+        from app.core.config import get_settings
+
+        path = get_settings().artifacts_dir / "fragment_holdout_evaluation.json"
+        if not path.exists():
+            return None
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
 
 
 def _keywords(inputs: ReportInputs) -> list[str]:
