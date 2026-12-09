@@ -27,6 +27,15 @@ for results to render — no mockups or edited compositions.
 | ![Machine Learning](docs/screenshots/07-machine-learning.png) | ![Research Reporting](docs/screenshots/09-research-reporting.png) |
 | **Machine Learning** — prediction, attribution and the evaluation audit | **Research Reporting** — generated PDF, 10 sections, 6 figures, 26 references |
 
+### The evaluation audit, as the user sees it
+
+![Evaluation audit panel](docs/screenshots/07b-evaluation-audit.png)
+
+This panel renders directly beneath the model's perfect scores. It shows the
+definitional probe, the trivial one-threshold baseline at 100 % accuracy, and the
+held-out stress test with the contamination warning attached. A user cannot reach
+the headline result without reading why it should not be taken at face value.
+
 Full-resolution captures, including full-page views of the longer panels, are in
 [`docs/screenshots/`](docs/screenshots).
 
@@ -118,16 +127,31 @@ construction, so the classifier was partly re-deriving how the training set was 
 SHAP confirms this independently: the top feature is `longest_orf_length_fraction`
 (mean |SHAP| 1.19, next-highest 0.62).
 
-Scoring fixed **300-nt fragments** instead — which destroys the whole-record boundary
-cue — gives the defensible numbers:
+Scoring fixed **300-nt fragments** instead destroys the whole-record boundary cue.
 
-| Metric | Whole records | 300-nt fragments (n = 720) |
-| --- | --- | --- |
-| PR-AUC | 1.0000 | **0.9093** |
-| ROC-AUC | 1.0000 | **0.8900** |
-| F1 | 1.0000 | **0.8082** |
+An earlier version of this test fragmented **all 120 records**, including the 82 the
+model trained on, and reported ROC-AUC 0.8900. Fragments of memorised records are not
+held-out data, so that figure was optimistic. The test was re-run on fragments drawn
+only from the 24 **held-out** records:
 
-This finding is persisted to `artifacts/evaluation_audit.json`, served through the API,
+| Metric | Whole records | Fragments, all 120 records (contaminated) | Fragments, held-out only (n = 164) |
+| --- | --- | --- | --- |
+| PR-AUC | 1.0000 | 0.9093 | **0.8984** |
+| ROC-AUC | 1.0000 | 0.8900 | **0.8453** |
+| F1 | 1.0000 | 0.8082 | **0.7861** |
+| MCC | 1.0000 | 0.5709 | **0.4792** |
+
+The gap between the last two columns — **0.0447 ROC-AUC** — is what memorisation was
+worth. **The held-out column is the defensible one.** The contaminated column is shown
+only because earlier releases published it, and the middle column must never be quoted
+as transferable performance.
+
+The held-out figures themselves still overstate field performance: a 300-nt window from
+inside a coding sequence is usually still in-frame and stop-free, so residual definitional
+signal survives. These bound the claim from above.
+
+This finding is persisted to `artifacts/evaluation_audit.json` and
+`artifacts/fragment_holdout_evaluation.json`, served through the API,
 rendered in the ML workspace with its own visualisation, and injected into the Results
 section of any generated report that cites the benchmark. The interface will not show
 "PR-AUC 1.0000" without the explanation attached.

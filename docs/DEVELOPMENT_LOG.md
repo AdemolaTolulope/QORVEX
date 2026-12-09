@@ -112,10 +112,21 @@ processed-pseudogene transcripts are not. The classifier was partly re-deriving 
 training data was constructed. This is confirmed independently by SHAP, whose top
 feature is `longest_orf_length_fraction` (mean |SHAP| 1.19, next 0.62).
 
-**Mitigation and honest reporting.** A fragment stress test scores fixed 300-nt windows
-(720 fragments), which destroys the whole-record boundary cue: **PR-AUC 0.9093,
-ROC-AUC 0.8900, F1 0.8082**. Those are reported as the defensible numbers. The finding
-is persisted to `evaluation_audit.json`, served through `/api/ml/status` and
+**Mitigation and honest reporting.** A fragment stress test scores fixed 300-nt windows,
+which destroys the whole-record boundary cue.
+
+**Correction (later entry).** The first version of this test fragmented all 120 records
+(720 fragments) — including the 82 training records — and reported PR-AUC 0.9093,
+ROC-AUC 0.8900, F1 0.8082. It was described here as "the defensible numbers". That was
+wrong: fragments of memorised records are not held-out data. The split was reconstructed
+from the recorded seed using the project's own `build_groups()`/`split_dataset()`, which
+reproduced the recorded 82/14/24 partition exactly, and the test was repeated on the 24
+held-out records only (164 fragments): **PR-AUC 0.8984, ROC-AUC 0.8453, F1 0.7861,
+MCC 0.4792**. The 0.0447 ROC-AUC difference is the contribution of memorisation. The
+held-out figures are the defensible ones. See `fragment_holdout_evaluation.json`.
+
+The finding is persisted to `evaluation_audit.json` and
+`fragment_holdout_evaluation.json`, served through `/api/ml/status` and
 `/api/ml/benchmark`, rendered in the ML workspace, and injected into the Results section
 of every generated PDF that cites the benchmark. The abstract is never allowed to state
 "PR-AUC 1.0000" without the accompanying explanation.

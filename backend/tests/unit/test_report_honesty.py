@@ -149,3 +149,40 @@ class TestUserInterfaceSurfacesHoldout:
         assert "delta_roc_auc" in panel, (
             "the panel must report the size of the contamination effect"
         )
+
+
+class TestReadmeIsHonest:
+    """The README must not present the contaminated figures as defensible.
+
+    This has now been wrong once. The README is the most-read document in the
+    repository, so the failure mode is more damaging there than anywhere else.
+    """
+
+    def test_readme_states_held_out_values(self):
+        readme = (PROJECT_ROOT / "README.md").read_text()
+        assert "0.8453" in readme, "README does not report the held-out ROC-AUC"
+        assert "0.7861" in readme, "README does not report the held-out F1"
+
+    def test_readme_labels_the_contaminated_column(self):
+        readme = (PROJECT_ROOT / "README.md").read_text()
+        assert "contaminated" in readme.lower(), (
+            "README shows the all-records figures without labelling them contaminated"
+        )
+
+    def test_readme_does_not_call_contaminated_numbers_defensible(self):
+        readme = (PROJECT_ROOT / "README.md").read_text()
+        lowered = readme.lower()
+        # The phrase "gives the defensible numbers" immediately preceding the
+        # contaminated table was the original defect.
+        assert "gives the defensible numbers" not in lowered, (
+            "README once again describes the all-records stress test as defensible"
+        )
+        assert "the held-out column is the defensible one" in lowered, (
+            "README must explicitly say which column is defensible"
+        )
+
+    def test_development_log_records_the_correction(self):
+        log = (PROJECT_ROOT / "docs" / "DEVELOPMENT_LOG.md").read_text()
+        assert "That was\nwrong" in log or "That was wrong" in log, (
+            "the development log must record that the earlier claim was wrong"
+        )
