@@ -526,6 +526,31 @@ export interface EvaluationAudit {
   }
 }
 
+/** Contamination-free re-evaluation of the fragment stress test. */
+export interface FragmentHoldout {
+  n: number
+  positives: number
+  window_nt: number
+  metrics: {
+    accuracy: number
+    balanced_accuracy: number
+    precision: number
+    recall: number
+    specificity: number
+    f1: number
+    mcc: number
+    roc_auc: number
+    pr_auc: number
+    brier_score: number
+  }
+  comparison?: {
+    contaminated_all_120_records: { n: number; roc_auc: number; pr_auc: number; f1: number; mcc: number }
+    heldout_24_records: { n: number; roc_auc: number; pr_auc: number; f1: number; mcc: number }
+  }
+  delta_roc_auc?: number
+  interpretation?: string
+}
+
 export interface MLPredictResponse {
   predictions: MLPrediction[]
   model: string
@@ -577,7 +602,8 @@ export interface MLStatusResponse {
     length_p95: number
     note: string
   }
-  evaluation_audit?: EvaluationAudit | null
+  evaluation_audit?: EvaluationAudit
+  fragment_holdout?: FragmentHoldout | null
   selected_model_metrics?: {
     train?: ModelMetrics
     validation?: ModelMetrics

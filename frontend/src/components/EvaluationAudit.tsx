@@ -7,7 +7,7 @@
  * model scores once that shortcut is degraded.
  */
 import { AlertTriangle, Beaker, FlaskConical, Info, Scale, ShieldAlert } from 'lucide-react'
-import type { AuditDistribution, EvaluationAudit } from '../lib/api'
+import type { AuditDistribution, EvaluationAudit, FragmentHoldout } from '../lib/api'
 import { COLORS, Plot } from './Plot'
 import { Alert, Badge, Disclaimer, Panel, Stat, StatGrid } from './ui'
 
@@ -29,7 +29,13 @@ function minimap(coding: AuditDistribution, nonCoding: AuditDistribution) {
   return { row, scale }
 }
 
-export function EvaluationAuditPanel({ audit }: { audit: EvaluationAudit }) {
+export function EvaluationAuditPanel({
+  audit,
+  holdout,
+}: {
+  audit: EvaluationAudit
+  holdout?: FragmentHoldout | null
+}) {
   const probe = audit.probe
   const stress = audit.fragment_stress_test
   const separable = probe.perfectly_separable
@@ -122,19 +128,47 @@ export function EvaluationAuditPanel({ audit }: { audit: EvaluationAudit }) {
               <span className="text-2xs font-semibold uppercase tracking-wider text-ink-muted">
                 Fragment stress test
               </span>
-              <Badge tone="cyan">{stress.window_nt} nt windows</Badge>
-              <Badge tone="slate">n = {stress.fragments}</Badge>
+              <Badge tone="cyan">{holdout?.window_nt ?? stress.window_nt} nt windows</Badge>
+              <Badge tone={holdout ? "teal" : "slate"}>n = {holdout?.n ?? stress.fragments}{holdout ? " · held-out" : ""}</Badge>
             </div>
             <p className="mb-2 text-2xs leading-relaxed text-ink-secondary">
               Scoring fixed-length windows destroys the whole-record boundary cue. What survives is a
               harder, more transferable measurement of the model's behaviour.
             </p>
-            <StatGrid cols={4}>
-              <Stat label="PR-AUC" value={stress.pr_auc?.toFixed(4) ?? '—'} tone="cyan" />
-              <Stat label="ROC-AUC" value={stress.roc_auc?.toFixed(4) ?? '—'} tone="teal" />
-              <Stat label="F1" value={stress.f1?.toFixed(4) ?? '—'} tone="violet" />
-              <Stat label="MCC" value={stress.mcc?.toFixed(4) ?? '—'} tone="amber" />
-            </StatGrid>
+            {holdout ? (
+              <StatGrid cols={4}>
+                <Stat label="ROC-AUC" value={holdout.metrics.roc_auc.toFixed(4)} tone="teal" />
+                <Stat label="PR-AUC" value={holdout.metrics.pr_auc.toFixed(4)} tone="cyan" />
+                <Stat label="F1" value={holdout.metrics.f1.toFixed(4)} tone="violet" />
+                <Stat label="MCC" value={holdout.metrics.mcc.toFixed(4)} tone="amber" />
+              </StatGrid>
+            ) : (
+              <StatGrid cols={4}>
+                <Stat label="PR-AUC" value={stress.pr_auc?.toFixed(4) ?? '—'} tone="cyan" />
+                <Stat label="ROC-AUC" value={stress.roc_auc?.toFixed(4) ?? '—'} tone="teal" />
+                <Stat label="F1" value={stress.f1?.toFixed(4) ?? '—'} tone="violet" />
+                <Stat label="MCC" value={stress.mcc?.toFixed(4) ?? '—'} tone="amber" />
+              </StatGrid>
+            )}
+
+            {holdout && (
+              <Alert tone="warning" title="These figures are held-out; the earlier ones were not">
+                The values above use {holdout.n} fragments taken only from held-out records.
+                An earlier version of this test fragmented all 120 records — including the 82
+                the model trained on — and reported ROC-AUC{' '}
+                <span className="font-mono">
+                  {(holdout.comparison?.contaminated_all_120_records.roc_auc ?? 0.89).toFixed(4)}
+                </span>{' '}
+                and F1{' '}
+                <span className="font-mono">
+                  {(holdout.comparison?.contaminated_all_120_records.f1 ?? 0.808).toFixed(4)}
+                </span>
+                . Fragments of memorised records are not held-out data, so that figure was
+                optimistic by{' '}
+                <span className="font-mono">{Math.abs(holdout.delta_roc_auc ?? 0.0447).toFixed(4)}</span>{' '}
+                ROC-AUC. The held-out values are the defensible ones.
+              </Alert>
+            )}
             <Plot
               height={170}
               data={[

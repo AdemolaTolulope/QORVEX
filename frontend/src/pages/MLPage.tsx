@@ -405,7 +405,10 @@ uvicorn app.main:app --app-dir backend`}
           </Panel>
 
           {status.data?.evaluation_audit && (
-            <EvaluationAuditPanel audit={status.data.evaluation_audit} />
+            <EvaluationAuditPanel
+              audit={status.data.evaluation_audit}
+              holdout={status.data.fragment_holdout}
+            />
           )}
 
           <Panel title="Reproducibility" icon={<ShieldAlert className="h-3.5 w-3.5" />}>

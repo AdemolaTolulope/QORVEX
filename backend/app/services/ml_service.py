@@ -132,6 +132,7 @@ def model_info() -> dict[str, Any]:
         "training_domain": metrics.get("training_domain"),
         "benchmark_available": bool(benchmark),
         "evaluation_audit": _load_json(artifacts_dir() / "evaluation_audit.json"),
+        "fragment_holdout": _load_json(artifacts_dir() / "fragment_holdout_evaluation.json"),
     }
 
 
@@ -148,6 +149,7 @@ def benchmark_results() -> dict[str, Any]:
         ("shap_global", artifacts_dir() / "shap_global.json"),
         ("reproducibility", artifacts_dir() / "reproducibility.json"),
         ("evaluation_audit", artifacts_dir() / "evaluation_audit.json"),
+        ("fragment_holdout", artifacts_dir() / "fragment_holdout_evaluation.json"),
     ):
         extra = _load_json(path_value)
         if extra:

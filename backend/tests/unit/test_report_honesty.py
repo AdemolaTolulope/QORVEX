@@ -108,3 +108,44 @@ class TestGeneratorPrefersHoldout:
         # If the holdout artifact is present the generator uses it, so the
         # contaminated figure should not be quoted at all.
         assert g._fragment_holdout() is not None
+
+
+class TestUserInterfaceSurfacesHoldout:
+    """The interface must show the held-out figures, not the contaminated ones.
+
+    The screenshot used for external communication is taken from the running
+    application. If the UI kept displaying the all-records stress test, the
+    published image would contradict the manuscript.
+    """
+
+    def test_api_exposes_holdout_artifact(self):
+        from app.services import ml_service
+
+        info = ml_service.model_info()
+        assert "fragment_holdout" in info, (
+            "model_info() no longer exposes fragment_holdout; the UI cannot render it"
+        )
+        assert info["fragment_holdout"] is not None
+
+    def test_benchmark_attaches_holdout(self):
+        from app.services import ml_service
+
+        payload = ml_service.benchmark_results()
+        assert payload.get("fragment_holdout"), (
+            "benchmark_results() no longer attaches fragment_holdout"
+        )
+
+    def test_ml_page_passes_holdout_to_panel(self):
+        page = (PROJECT_ROOT / "frontend" / "src" / "pages" / "MLPage.tsx").read_text()
+        assert "fragment_holdout" in page, "MLPage does not pass the holdout artifact"
+        assert "holdout=" in page, "MLPage does not set the holdout prop"
+
+    def test_panel_prefers_holdout_metrics(self):
+        panel = (PROJECT_ROOT / "frontend" / "src" / "components" / "EvaluationAudit.tsx").read_text()
+        assert "holdout" in panel
+        assert "held-out; the earlier ones were not" in panel, (
+            "the panel must state that the earlier figures were not held-out"
+        )
+        assert "delta_roc_auc" in panel, (
+            "the panel must report the size of the contamination effect"
+        )
